@@ -20,6 +20,10 @@ test('rejects short interval', () => {
   assert.throws(() => parseCliArgs(['0xabc', '--interval', '100']), /interval/);
 });
 
+test('rejects missing address', () => {
+  assert.throws(() => parseCliArgs([]), /missing address/);
+});
+
 test('parses hex quantity', () => {
   assert.equal(parseHexQuantity('0x10'), 16n);
   assert.equal(formatWei(16n), '16');
